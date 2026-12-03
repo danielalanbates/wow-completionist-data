@@ -12,3 +12,8 @@ venv/
 .vscode/
 # DB2 tables fetched by tools/fetch_db2.py
 cache/
+
+# server: local secrets and wrangler state
+server/.admin_token
+server/.dev.vars
+server/.wrangler/
