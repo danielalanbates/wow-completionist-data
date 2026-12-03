@@ -1,5 +1,9 @@
 # Contribution server
 
+> **Shut down 2026-12-03** (owner). The Worker and its database are deleted (no submissions had been stored). Contributions
+> come in through the issue form only. Kept here for history; nothing below runs.
+
+
 Copyright (c) 2026 Daniel Bates / Bates LLC. All rights reserved. https://batesai.org · help@batesai.org
 
 Live at `https://completionist-contrib.wtr25jsbp7.workers.dev` (Cloudflare Worker + D1, free tier).
