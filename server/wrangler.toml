@@ -1,0 +1,10 @@
+# wow-completionist-data :: server/wrangler.toml  (deploy: cd server && wrangler deploy; secrets: ADMIN_TOKEN, NET_SALT)
+name = "completionist-contrib"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "completionist-contrib"
+database_id = "91769f96-c00b-447c-b7f9-b57c8b22a046"
