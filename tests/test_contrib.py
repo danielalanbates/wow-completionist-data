@@ -84,6 +84,35 @@ class Contrib(unittest.TestCase):
         self.assertEqual(rows, {})
         self.assertTrue(problems)
 
+    def test_conflicts_adjustments_and_reports(self):
+        text = (
+            "CONFLICT|forever|1.60.1|T:93949|2521|66.1,76.7|66.2,76.6|7|2\n"
+            "WRONGTARGET|forever|1.60.1|A:93089|A|2521|66.2,76.6|2521|66.0,76.7|N:12345|1\n"
+            "WRONGTARGET|forever|1.60.1|A:999|A|2521|none|2521|none|0|1\n"
+            "CONFLICT|forever|1.60.1|T:1|2521|10.0,10.0|10.1,10.0|2|1\n"  # below 5 yd floor -> rejected
+        )
+        rows, cfs, wts, problems = contrib.parse_all(text)
+        self.assertEqual(rows, {})
+        self.assertEqual(list(cfs.keys()), [("forever", "T:93949")])
+        self.assertEqual(sorted(wts.keys()), [("forever", "A:93089"), ("forever", "A:999")])
+        self.assertTrue(problems)
+        # single untrusted player -> in conflicts table, NOT yet in coord_adjustments
+        self.assertEqual(contrib.add(text, "player1", trusted=False, out=self.out.append), 3)
+        contrib.rebuild(out=self.out.append)
+        adj_path = os.path.join(contrib.BASE, "adjustments", "forever.json")
+        self.assertEqual(json.load(open(adj_path))["adjustments"], {})
+        # maintainer (trusted) -> promoted into coord_adjustments with QuestCoordFixes key
+        self.assertEqual(contrib.add(text, "maintainer", trusted=True, out=self.out.append), 3)
+        contrib.rebuild(out=self.out.append)
+        adj = json.load(open(adj_path))["adjustments"]
+        self.assertIn("T|93949||2521|66.1,76.7", adj)
+        self.assertEqual(adj["T|93949||2521|66.1,76.7"]["adjusted"], [66.2, 76.6])
+        self.assertEqual(adj["T|93949||2521|66.1,76.7"]["confidence"], "trusted")
+        db = sqlite3.connect(os.path.join(contrib.BASE, "contributions.sqlite"))
+        self.assertEqual(db.execute("select count(*) from conflicts where flavor='forever'").fetchone()[0], 1)
+        self.assertEqual(db.execute("select count(*) from coord_adjustments where flavor='forever'").fetchone()[0], 1)
+        self.assertEqual(db.execute("select count(*) from wrong_targets where flavor='forever'").fetchone()[0], 2)
+
 
 if __name__ == "__main__":
     unittest.main()
