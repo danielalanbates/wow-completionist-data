@@ -1,0 +1,22 @@
+{
+ "adjustments": {
+  "T|93949||2521|66.1,76.7": {
+   "adjusted": [
+    66.2,
+    76.6
+   ],
+   "confidence": "trusted",
+   "contributors": 1,
+   "key": "T:93949",
+   "stored": [
+    66.1,
+    76.7
+   ],
+   "yards": 7,
+   "zone": 2521
+  }
+ },
+ "flavor": "forever",
+ "licence": "CC BY-SA 4.0",
+ "source": "player contributions (Completionist's Guide addon)"
+}

@@ -1,0 +1,101 @@
+{
+ "areas": {
+  "A:92699": [
+   {
+    "cells": 1,
+    "confidence": "trusted",
+    "contributors": 1,
+    "map": 2521,
+    "r": 0.3,
+    "weight": 3,
+    "x": 66.2,
+    "y": 76.6
+   }
+  ],
+  "A:93949": [
+   {
+    "cells": 1,
+    "confidence": "trusted",
+    "contributors": 1,
+    "map": 2521,
+    "r": 0.3,
+    "weight": 3,
+    "x": 66.2,
+    "y": 76.6
+   }
+  ],
+  "C:93949:0": [
+   {
+    "cells": 3,
+    "confidence": "trusted",
+    "contributors": 1,
+    "map": 2521,
+    "r": 0.34,
+    "weight": 6,
+    "x": 62.33,
+    "y": 73.13
+   },
+   {
+    "cells": 3,
+    "confidence": "trusted",
+    "contributors": 1,
+    "map": 2521,
+    "r": 0.34,
+    "weight": 6,
+    "x": 62.47,
+    "y": 75.07
+   }
+  ],
+  "T:92699": [
+   {
+    "cells": 1,
+    "confidence": "trusted",
+    "contributors": 1,
+    "map": 2521,
+    "r": 0.3,
+    "weight": 3,
+    "x": 66.6,
+    "y": 80.0
+   }
+  ],
+  "T:92701": [
+   {
+    "cells": 1,
+    "confidence": "trusted",
+    "contributors": 1,
+    "map": 2521,
+    "r": 0.3,
+    "weight": 3,
+    "x": 66.2,
+    "y": 76.6
+   }
+  ],
+  "T:93948": [
+   {
+    "cells": 1,
+    "confidence": "trusted",
+    "contributors": 1,
+    "map": 2521,
+    "r": 0.3,
+    "weight": 3,
+    "x": 66.2,
+    "y": 76.6
+   }
+  ],
+  "T:93949": [
+   {
+    "cells": 1,
+    "confidence": "trusted",
+    "contributors": 1,
+    "map": 2521,
+    "r": 0.3,
+    "weight": 3,
+    "x": 66.2,
+    "y": 76.6
+   }
+  ]
+ },
+ "flavor": "forever",
+ "licence": "CC BY-SA 4.0",
+ "source": "player contributions (Completionist's Guide addon)"
+}
